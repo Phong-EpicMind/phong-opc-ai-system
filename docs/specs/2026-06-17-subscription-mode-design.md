@@ -105,6 +105,22 @@ Vì (a) chỉ cần `.md` và (b) Claude Code đã có sẵn Read/Write/Bash, MV
 
 Lợi ích: học viên chỉ cài 1 skill, **không clone repo, không chạy Python, không MCP server, không API key.** Tiện lợi + token nhẹ nhất.
 
+## 10b. Sửa hướng (2026-06-17, theo phản hồi CEO) — BẢN ĐẦY ĐỦ
+
+CEO làm rõ: KHÔNG muốn bản rút gọn. Muốn **bản đầy đủ y bản gốc** (đủ vault scaffold, 15 phòng
+prompt đầy đủ, 192 template, văn bản pháp lý), **chỉ đổi cơ chế vận hành** để chạy trên subscription.
+
+Điều chỉnh:
+- SKILL.md **không tự ôm bản phòng ban rút gọn nữa**. Thay vào đó: dùng `vn_onboard` (file-only, chạy
+  được) tạo vault đầy đủ; agent **đọc prompt phòng ban ĐẦY ĐỦ từ `01-Departments/<mã>/agents/*.md`**.
+- Tận dụng các MCP tool **file-only** (`vn_status`, `vn_onboard`, `vn_execute`) vốn KHÔNG gọi LLM nên
+  vẫn chạy trên Claude Code. Chỉ thay phần LLM (`vn_run`/`vn_meeting`) bằng suy luận của agent.
+- **Đổ 192 template** (`templates-vn/` → `00-Templates-Custom/`) vào vault để hiện trong Obsidian + dùng được.
+  Kèm `_LICENSE-MODORO.md` (MIT).
+- Render `.docx/.xlsx` qua `vn_execute` (file-only) thành tùy chọn; MVP có thể dừng ở `.md`.
+
+→ Bản chất: giữ TRỌN tài sản, chỉ thay engine debate. Không còn là "bản nhẹ mất tính năng".
+
 ## 11. Build checklist (MVP)
 
 - [ ] `skills/subscription-mode/SKILL.md` — skill tự chứa, hướng dẫn điều phối + 2 CEO stops
